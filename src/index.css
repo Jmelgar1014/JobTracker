@@ -1034,6 +1034,45 @@ input::placeholder {
   overflow-x: auto;
 }
 
+/* Empty state shown in place of the table (EmptyList) */
+.jt-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 48px 20px 56px;
+  text-align: center;
+}
+
+.jt-empty-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: var(--jt-accent-soft);
+  color: var(--jt-accent);
+}
+
+.jt-empty-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.jt-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.jt-empty p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 14px;
+  color: var(--jt-fg-2);
+}
+
 .jt-table {
   width: 100%;
   border-collapse: collapse;
