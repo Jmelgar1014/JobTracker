@@ -2,6 +2,7 @@ import React from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import supabase from "../../supaBaseData";
+import { useAuth } from "../Hooks/useAuth";
 
 // Create a single supabase client for interacting with your database
 
@@ -11,6 +12,8 @@ const LoginCard = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const [incorrectPass, setIncorrectPass] = useState(false);
+
+  const { anonymousSignIn } = useAuth();
 
   async function signIn(email, password) {
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -41,7 +44,9 @@ const LoginCard = () => {
 
     const isSignInActive = isActive || currentPath === "/";
 
-    return isSignInActive ? "jt-switch-link jt-switch-link-active" : "jt-switch-link";
+    return isSignInActive
+      ? "jt-switch-link jt-switch-link-active"
+      : "jt-switch-link";
   };
   const linkClass = ({ isActive }) =>
     isActive ? "jt-switch-link jt-switch-link-active" : "jt-switch-link";
@@ -108,6 +113,27 @@ const LoginCard = () => {
             >
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg>
+          </button>
+          <div className="jt-auth-or">or</div>
+          <button
+            type="button"
+            className="jt-auth-btn jt-auth-btn-ghost"
+            onClick={async () => {
+              if (await anonymousSignIn()) navigate("/home");
+            }}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 3.5v9l7-4.5Z" />
+            </svg>
+            Try the demo account
           </button>
         </form>
       </div>

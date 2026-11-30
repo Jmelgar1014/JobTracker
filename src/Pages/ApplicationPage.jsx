@@ -12,14 +12,14 @@ import { ApplicationDetails } from "../Components/ApplicationDetails";
 // Markup and styles only; sample values below are placeholders to swap for real data.
 const ApplicationPage = () => {
   const { handleStatusChange } = useJob();
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const { id } = useParams();
   const {
     data: job,
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["job", id],
+    queryKey: ["job", id, user?.id],
     queryFn: async () => {
       const response = await fetch(`${API_URL}/api/jobapplication/${id}`, {
         headers: {

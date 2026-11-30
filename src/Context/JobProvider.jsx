@@ -42,7 +42,7 @@ export const JobProvider = ({ children }) => {
     isLoading: loading,
     isPlaceholderData,
   } = useQuery({
-    queryKey: ["jobs", page, pageSize, filterTab],
+    queryKey: ["jobs", page, pageSize, filterTab, user?.id],
     queryFn: async () => {
       const response = await fetch(
         `${API_URL}/api/jobapplication?page=${page}&pageSize=${pageSize}${filterTabParam}`,
@@ -63,7 +63,7 @@ export const JobProvider = ({ children }) => {
   });
 
   const { data: dataStats, isLoading: statsLoading } = useQuery({
-    queryKey: ["totals"],
+    queryKey: ["totals", user?.id],
     queryFn: async () => {
       const response = await fetch(`${API_URL}/api/jobapplication/stats`, {
         headers: {

@@ -26,6 +26,13 @@ export const AuthProvider = ({ children }) => {
     return () => subscription.unsubscribe();
   }, []);
 
+  const anonymousSignIn = async () => {
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) console.log(error);
+
+    if (!error) return true;
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -33,6 +40,7 @@ export const AuthProvider = ({ children }) => {
         token: sessiond?.access_token,
         loading,
         user: sessiond?.user,
+        anonymousSignIn,
       }}
     >
       {children}

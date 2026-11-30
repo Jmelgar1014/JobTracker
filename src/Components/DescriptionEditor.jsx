@@ -4,7 +4,7 @@ const DescriptionEditor = ({ initialText, onCancel, onSave, isEditing }) => {
   const [text, setText] = useState(initialText);
   const textRef = useRef(null);
   useEffect(() => {
-    if (isEditing) {
+    if (isEditing === "description") {
       textRef.current.focus();
       const end = textRef.current.value.length;
 
