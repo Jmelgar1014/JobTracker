@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import { useState } from "react";
 import MobileNav from "./MobileNav";
 import { useEffect } from "react";
+import DarkModeToggle from "./DarkModeToggle";
 
 const NavBar = () => {
   const [mobile, setMobile] = useState(false);
@@ -77,6 +78,7 @@ const NavBar = () => {
             </NavLink>
           </li>
           <li className="jt-nav-right">
+            <DarkModeToggle />
             <SignOut />
           </li>
         </ul>
