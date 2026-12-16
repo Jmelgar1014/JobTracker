@@ -1,14 +1,16 @@
-import { useState } from "react";
-
 const DarkModeToggle = () => {
-  const [toggle, setToggle] = useState(false);
+  const toggleDarkMode = () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+
+    localStorage.setItem("mode", isDark ? "dark" : "light");
+  };
 
   return (
     <div className="">
       <button
         type="button"
         className="jt-theme-toggle"
-        onClick={() => setToggle((prev) => !prev)}
+        onClick={() => toggleDarkMode()}
       >
         <svg
           viewBox="0 0 16 16"
@@ -23,9 +25,8 @@ const DarkModeToggle = () => {
         </svg>
         <span>
           DarkMode{" "}
-          <span className="jt-theme-state jt-theme-state-off">
-            {toggle ? "ON" : "OFF"}
-          </span>
+          <span className="jt-theme-state jt-theme-state-off">OFF</span>
+          <span className="jt-theme-state jt-theme-state-on">ON</span>
         </span>
       </button>
     </div>

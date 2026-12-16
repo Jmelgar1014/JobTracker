@@ -14,12 +14,62 @@
     "Segoe UI Emoji",
     "Segoe UI Symbol",
     "Noto Color Emoji";
+
+  /* Light colors (default) */
+  color-scheme: light;
+  --jt-bg: #f5f6f8;
+  --jt-surface: #ffffff;
+  --jt-surface-2: #f0f2f5;
+  --jt-line: #e3e6eb;
+  --jt-line-strong: #cfd4dc;
+  --jt-fg: #151a23;
+  --jt-fg-2: #4a5363;
+  --jt-fg-3: #7b8494;
+  --jt-accent: #2f4fd8;
+  --jt-accent-soft: #e9edfd;
+  --jt-on-accent: #ffffff; /* text on solid accent/danger buttons */
+  --jt-s-applied: #5b6b86;
+  --jt-s-applied-bg: #eef1f6;
+  --jt-s-interview: #b26a00;
+  --jt-s-interview-bg: #fdf3e2;
+  --jt-s-offer: #157a4a;
+  --jt-s-offer-bg: #e3f5eb;
+  --jt-s-rejected: #b7372f;
+  --jt-s-rejected-bg: #fbe9e7;
+
+  --jt-font-data: ui-monospace, "SF Mono", Menlo, monospace;
+  --jt-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* Dark colors: same names, used when <html> has the "dark" class */
+.dark {
+  color-scheme: dark;
+  --jt-bg: #0e1117;
+  --jt-surface: #161a22;
+  --jt-surface-2: #1e232d;
+  --jt-line: #2a303c;
+  --jt-line-strong: #3a4150;
+  --jt-fg: #e6e9ef;
+  --jt-fg-2: #a3abb9;
+  --jt-fg-3: #6f7889;
+  --jt-accent: #7b93ff;
+  --jt-accent-soft: #1f2747;
+  --jt-on-accent: #0e1117;
+  --jt-s-applied: #a5b1c6;
+  --jt-s-applied-bg: #232a36;
+  --jt-s-interview: #f0b45a;
+  --jt-s-interview-bg: #33260f;
+  --jt-s-offer: #4fd08f;
+  --jt-s-offer-bg: #12301f;
+  --jt-s-rejected: #f2867c;
+  --jt-s-rejected-bg: #3a1a18;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+  color: var(--jt-fg);
+  background: var(--jt-bg);
 }
 .navbar {
   border-bottom: 0.5px solid rgb(215, 213, 213);
@@ -100,13 +150,14 @@ body {
 }
 
 .component-shadow {
-  background-color: white;
-  border-radius: 5px;
+  background-color: var(--jt-surface);
+  border: 1px solid var(--jt-line);
+  border-radius: 10px;
   width: 49rem;
   padding: 2rem;
   box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    0 1px 2px rgba(21, 26, 35, 0.04),
+    0 1px 1px rgba(21, 26, 35, 0.03);
 }
 
 .form-description {
@@ -139,9 +190,9 @@ body {
 
 .btn {
   padding: 0.5rem 1rem;
-  border-radius: 5px;
-  background-color: #2563eb;
-  color: white;
+  border-radius: 8px;
+  background-color: var(--jt-accent);
+  color: var(--jt-on-accent);
   border: none;
   cursor: pointer;
   width: 100%;
@@ -229,7 +280,7 @@ body {
 }
 .login-btn:hover,
 .btn:hover {
-  background-color: rgb(29, 78, 216);
+  filter: brightness(1.08);
 }
 .card-container {
   display: flex;
@@ -367,7 +418,7 @@ a {
 
 .total-applications {
   margin: 0;
-  color: #2563eb;
+  color: var(--jt-accent);
 }
 .count-items > p {
   margin: 1rem;
@@ -446,7 +497,9 @@ a {
   height: 26px;
   margin-top: 0.5rem;
   border-radius: 5px;
-  border: 1px solid rgb(228, 228, 231);
+  color: var(--jt-fg);
+  background: var(--jt-bg);
+  border: 1px solid var(--jt-line-strong);
 }
 
 #incorrectPass {
@@ -526,14 +579,14 @@ a {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgb(219, 234, 254);
+  background-color: var(--jt-accent-soft);
   height: 4rem;
   width: 4rem;
   border-radius: 50%;
 }
 
 .verify-logo > svg {
-  color: #2563eb;
+  color: var(--jt-accent);
 }
 
 .verify-steps-container {
@@ -545,25 +598,25 @@ a {
   /* justify-content: space-between; */
 }
 .verify-steps-num {
-  background-color: rgb(219, 234, 254);
+  background-color: var(--jt-accent-soft);
   border-radius: 50%;
   height: 1.5rem;
   width: 1.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #2563eb;
+  color: var(--jt-accent);
 }
 
 .verify-steps-num-check {
-  background-color: rgb(220, 252, 231);
+  background-color: var(--jt-s-offer-bg);
   border-radius: 50%;
   height: 1.5rem;
   width: 1.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: green;
+  color: var(--jt-s-offer);
 }
 
 .verify-steps-num-container {
@@ -574,7 +627,7 @@ a {
 }
 
 .verify-steps > p {
-  color: rgb(51, 65, 85);
+  color: var(--jt-fg-2);
   font-size: 14px;
 }
 
@@ -661,7 +714,7 @@ input::placeholder {
 }
 
 .app-icon-container {
-  background-color: rgb(219, 234, 254);
+  background-color: var(--jt-accent-soft);
 }
 
 .stat-icon {
@@ -671,31 +724,31 @@ input::placeholder {
 }
 
 .appIcon {
-  color: #2563eb;
+  color: var(--jt-accent);
 }
 
 .interview-icon-container {
-  background-color: rgb(254, 249, 195);
+  background-color: var(--jt-s-interview-bg);
 }
 
 .interview-icon {
-  color: rgb(202 138 4 / var(--tw-text-opacity, 1));
+  color: var(--jt-s-interview);
 }
 
 .offer-icon-container {
-  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
+  background-color: var(--jt-s-offer-bg);
 }
 
 .offer-icon {
-  color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+  color: var(--jt-s-offer);
 }
 
 .pending-icon-container {
-  background-color: rgb(241, 245, 249);
+  background-color: var(--jt-s-applied-bg);
 }
 
 .pending-icon {
-  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+  color: var(--jt-s-applied);
 }
 
 .metric-container {
@@ -769,12 +822,15 @@ input::placeholder {
 .title {
   font-size: 2.25rem;
   line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--jt-fg);
 }
 
 .title-desc {
   font-size: 1.125rem;
   line-height: 1.75rem;
-  color: slategray;
+  color: var(--jt-fg-2);
 }
 
 .applied-count {
@@ -1005,25 +1061,6 @@ input::placeholder {
 
 /* Applications table (JobList) */
 .jt-panel {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-line: #e3e6eb;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-fg-3: #7b8494;
-  --jt-accent: #2f4fd8;
-  --jt-accent-soft: #e9edfd;
-  --jt-s-applied: #5b6b86;
-  --jt-s-applied-bg: #eef1f6;
-  --jt-s-interview: #b26a00;
-  --jt-s-interview-bg: #fdf3e2;
-  --jt-s-offer: #157a4a;
-  --jt-s-offer-bg: #e3f5eb;
-  --jt-s-rejected: #b7372f;
-  --jt-s-rejected-bg: #fbe9e7;
-  --jt-font-data: ui-monospace, "SF Mono", Menlo, monospace;
-  --jt-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");
-
   box-sizing: border-box;
   width: 100%;
   max-width: 65rem;
@@ -1337,12 +1374,6 @@ input::placeholder {
 
 /* Status filter tabs (TabList) */
 .jt-toolbar {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-accent: #2f4fd8;
-
   box-sizing: border-box;
   width: calc(100% - 32px);
   max-width: 65rem;
@@ -1355,15 +1386,6 @@ input::placeholder {
 
 /* Pagination below the applications table */
 .jt-pagination {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-line: #e3e6eb;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-fg-3: #7b8494;
-  --jt-accent: #2f4fd8;
-  --jt-font-data: ui-monospace, "SF Mono", Menlo, monospace;
-
   box-sizing: border-box;
   width: calc(100% - 32px);
   max-width: 65rem;
@@ -1846,8 +1868,8 @@ input::placeholder {
   font: inherit;
   font-size: 14px;
   color: var(--jt-fg);
-  background: #f5f6f8;
-  border: 1px solid #cfd4dc;
+  background: var(--jt-bg);
+  border: 1px solid var(--jt-line-strong);
   border-radius: 8px;
   transition:
     border-color 0.15s,
@@ -1900,7 +1922,7 @@ input::placeholder {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  color: #ffffff;
+  color: var(--jt-on-accent);
   background: var(--jt-accent);
   border: 1px solid transparent;
   border-radius: 8px;
@@ -1947,18 +1969,6 @@ input::placeholder {
 
 /* Top navigation (NavBar, MobileNav, SignOut) */
 .jt-nav {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-line: #e3e6eb;
-  --jt-line-strong: #cfd4dc;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-accent: #2f4fd8;
-  --jt-accent-soft: #e9edfd;
-  --jt-s-offer: #157a4a;
-  --jt-s-rejected: #b7372f;
-  --jt-font-data: ui-monospace, "SF Mono", Menlo, monospace;
-
   position: sticky;
   top: 0;
   z-index: 1030;
@@ -1987,7 +1997,7 @@ input::placeholder {
   display: grid;
   place-items: center;
   background: var(--jt-accent);
-  color: #ffffff;
+  color: var(--jt-on-accent);
 }
 
 .jt-brand-mark svg {
@@ -2137,11 +2147,21 @@ input::placeholder {
 }
 
 .jt-theme-state-on {
+  display: none;
   color: var(--jt-s-offer);
 }
 
 .jt-theme-state-off {
   color: var(--jt-s-rejected);
+}
+
+/* Dark mode: show ON, hide OFF */
+.dark .jt-theme-state-on {
+  display: inline-block;
+}
+
+.dark .jt-theme-state-off {
+  display: none;
 }
 
 .jt-menu-btn {
@@ -2234,18 +2254,6 @@ input::placeholder {
 
 /* Login page (Login, LoginTitle, LoginCard) */
 .jt-auth-page {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-line: #e3e6eb;
-  --jt-line-strong: #cfd4dc;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-fg-3: #7b8494;
-  --jt-accent: #2f4fd8;
-  --jt-accent-soft: #e9edfd;
-  --jt-s-rejected: #b7372f;
-  --jt-s-rejected-bg: #fbe9e7;
-
   box-sizing: border-box;
   min-height: calc(100vh - 60px);
   display: grid;
@@ -2379,7 +2387,7 @@ input::placeholder {
   font: inherit;
   font-size: 14px;
   color: var(--jt-fg);
-  background: #f5f6f8;
+  background: var(--jt-bg);
   border: 1px solid var(--jt-line-strong);
   border-radius: 8px;
   transition:
@@ -2431,7 +2439,7 @@ input::placeholder {
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--jt-on-accent);
   background: var(--jt-accent);
   border: 1px solid transparent;
   border-radius: 8px;
@@ -2508,11 +2516,6 @@ input::placeholder {
 }
 
 /* Password reset (ResetCard, ResetConfirmation) */
-.jt-auth-page {
-  --jt-s-offer: #157a4a;
-  --jt-s-offer-bg: #e3f5eb;
-}
-
 .jt-auth-back,
 .jt-auth-back:visited {
   width: fit-content;
@@ -2629,26 +2632,6 @@ input::placeholder {
 
 /* Application detail page (ApplicationPage) */
 .jt-detail {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-bg: #f5f6f8;
-  --jt-line: #e3e6eb;
-  --jt-line-strong: #cfd4dc;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-fg-3: #7b8494;
-  --jt-accent: #2f4fd8;
-  --jt-accent-soft: #e9edfd;
-  --jt-s-applied: #5b6b86;
-  --jt-s-applied-bg: #eef1f6;
-  --jt-s-interview: #b26a00;
-  --jt-s-interview-bg: #fdf3e2;
-  --jt-s-offer: #157a4a;
-  --jt-s-offer-bg: #e3f5eb;
-  --jt-s-rejected: #b7372f;
-  --jt-s-rejected-bg: #fbe9e7;
-  --jt-font-data: ui-monospace, "SF Mono", Menlo, monospace;
-
   box-sizing: border-box;
   max-width: calc(65rem + 32px);
   margin: 0 auto;
@@ -2720,7 +2703,9 @@ input::placeholder {
   border: 1px solid var(--jt-line-strong);
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .jt-d-btn:hover {
@@ -2733,7 +2718,7 @@ input::placeholder {
 }
 
 .jt-d-btn-primary {
-  color: #ffffff;
+  color: var(--jt-on-accent);
   background: var(--jt-accent);
   border-color: transparent;
 }
@@ -3357,25 +3342,6 @@ input::placeholder {
 
 /* Delete confirmation modal (DeleteModal) */
 .jt-modal {
-  --jt-surface: #ffffff;
-  --jt-surface-2: #f0f2f5;
-  --jt-bg: #f5f6f8;
-  --jt-line: #e3e6eb;
-  --jt-line-strong: #cfd4dc;
-  --jt-fg: #151a23;
-  --jt-fg-2: #4a5363;
-  --jt-fg-3: #7b8494;
-  --jt-accent: #2f4fd8;
-  --jt-accent-soft: #e9edfd;
-  --jt-s-applied: #5b6b86;
-  --jt-s-applied-bg: #eef1f6;
-  --jt-s-interview: #b26a00;
-  --jt-s-interview-bg: #fdf3e2;
-  --jt-s-offer: #157a4a;
-  --jt-s-offer-bg: #e3f5eb;
-  --jt-s-rejected: #b7372f;
-  --jt-s-rejected-bg: #fbe9e7;
-
   box-sizing: border-box;
   width: min(440px, calc(100% - 32px));
   max-width: none;
@@ -3387,7 +3353,9 @@ input::placeholder {
   background: var(--jt-surface);
   border: 1px solid var(--jt-line);
   border-radius: 14px;
-  box-shadow: 0 24px 48px -12px rgba(15, 18, 24, 0.28), 0 2px 6px rgba(15, 18, 24, 0.08);
+  box-shadow:
+    0 24px 48px -12px rgba(15, 18, 24, 0.28),
+    0 2px 6px rgba(15, 18, 24, 0.08);
 }
 
 /* only shown when opened with .showModal(); sits above everything, navbar included */
@@ -3562,7 +3530,9 @@ input::placeholder {
   border: 1px solid transparent;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s, filter 0.15s;
+  transition:
+    background 0.15s,
+    filter 0.15s;
 }
 
 .jt-modal-btn-ghost {
@@ -3576,7 +3546,7 @@ input::placeholder {
 }
 
 .jt-modal-btn-danger {
-  color: #ffffff;
+  color: var(--jt-on-accent);
   background: var(--jt-s-rejected);
 }
 
