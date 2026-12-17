@@ -8,6 +8,7 @@ import Spinner from "../Components/Spinner";
 import MinimalCount from "../Components/MinimalCount";
 import { useJob } from "../Hooks/useJob";
 import TabList from "../Components/TabList";
+import SearchInput from "../Components/SearchInput";
 
 const HomePage = () => {
   const {
@@ -25,6 +26,7 @@ const HomePage = () => {
     filterTab,
     newPage,
     dataStats,
+    searchCompany,
   } = useJob();
 
   useEffect(() => {
@@ -44,6 +46,7 @@ const HomePage = () => {
       <MinimalCount count={dataStats} />
       <div className="jt-toolbar">
         <TabList tabChange={tabChange} filterTab={filterTab} />
+        <SearchInput setCompanyName={searchCompany} />
       </div>
       {loading ? (
         <Spinner />

@@ -22,6 +22,7 @@ export const JobProvider = ({ children }) => {
   const { token, user } = useAuth();
   const queryClient = useQueryClient();
   const [errors, setErrors] = useState({});
+  const [companyName, setCompanyName] = useState("");
   const [filterTab, setFilterTab] = useState("all");
   const [page, setPage] = useState(1);
   const [formData, setFormData] = useState({
@@ -35,6 +36,11 @@ export const JobProvider = ({ children }) => {
     location: "",
   });
 
+  const searchCompany = (name) => {
+    setCompanyName(name);
+    setPage(1);
+  };
+
   const filterTabParam = filterTab === "all" ? "" : `&status=${filterTab}`;
 
   const {
@@ -42,10 +48,10 @@ export const JobProvider = ({ children }) => {
     isLoading: loading,
     isPlaceholderData,
   } = useQuery({
-    queryKey: ["jobs", page, pageSize, filterTab, user?.id],
+    queryKey: ["jobs", page, pageSize, filterTab, user?.id, companyName],
     queryFn: async () => {
       const response = await fetch(
-        `${API_URL}/api/jobapplication?page=${page}&pageSize=${pageSize}${filterTabParam}`,
+        `${API_URL}/api/jobapplication?page=${page}&pageSize=${pageSize}${filterTabParam}&companyName=${companyName}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -229,6 +235,7 @@ export const JobProvider = ({ children }) => {
         isPlaceholderData,
         dataStats,
         statsLoading,
+        searchCompany,
       }}
     >
       {children}

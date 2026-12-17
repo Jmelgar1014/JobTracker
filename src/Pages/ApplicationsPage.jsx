@@ -8,6 +8,7 @@ import { useJob } from "../Hooks/useJob";
 import TotalCountTitle from "../Components/TotalCountTitle";
 import TabList from "../Components/TabList";
 import Pagination from "../Components/Pagination";
+import SearchInput from "../Components/SearchInput";
 
 const ApplicationsPage = () => {
   const {
@@ -18,6 +19,7 @@ const ApplicationsPage = () => {
     tabChange,
     filterTab,
     dataStats,
+    searchCompany,
   } = useJob();
   return (
     <>
@@ -25,6 +27,7 @@ const ApplicationsPage = () => {
       <TotalCounts count={dataStats} />
       <div className="jt-toolbar">
         <TabList tabChange={tabChange} filterTab={filterTab} />
+        <SearchInput setCompanyName={searchCompany} />
       </div>
       {loading ? (
         <Spinner />
