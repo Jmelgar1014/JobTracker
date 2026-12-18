@@ -2293,6 +2293,10 @@ input::placeholder {
   font-size: 14px;
 }
 
+.mobileDarkMode {
+  display: none;
+}
+
 /* matches the 715px breakpoint NavBar's resize handler uses */
 @media (max-width: 715px) {
   .jt-nav {
@@ -2304,6 +2308,9 @@ input::placeholder {
   }
 
   .jt-menu-btn {
+    display: inline-flex;
+  }
+  .mobileDarkMode {
     display: inline-flex;
   }
 }

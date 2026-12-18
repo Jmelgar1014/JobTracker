@@ -48,6 +48,11 @@ const NavBar = () => {
           </span>
           <h1 className="jt-brand-name">Job Tracker</h1>
         </span>
+
+        <span className="mobileDarkMode">
+          <DarkModeToggle />
+        </span>
+
         <div className="jt-menu-btn" onClick={handeMobile}>
           <svg
             viewBox="0 0 16 16"
