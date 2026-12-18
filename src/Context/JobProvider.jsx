@@ -51,7 +51,7 @@ export const JobProvider = ({ children }) => {
     queryKey: ["jobs", page, pageSize, filterTab, user?.id, companyName],
     queryFn: async () => {
       const response = await fetch(
-        `${API_URL}/api/jobapplication?page=${page}&pageSize=${pageSize}${filterTabParam}&companyName=${companyName}`,
+        `${API_URL}/api/jobapplication?page=${page}&pageSize=${pageSize}${filterTabParam}&companyName=${encodeURIComponent(companyName)}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

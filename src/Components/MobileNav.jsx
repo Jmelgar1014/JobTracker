@@ -1,12 +1,10 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import SignOut from "./SignOut";
-import DarkModeToggle from "./DarkModeToggle";
 
 const MobileNav = ({ onClick }) => {
   return (
     <>
-      {/* <div className="mobileNav-container"> */}
       <nav className="jt-mobile-nav">
         <ul className="jt-mobile-list">
           <li>
